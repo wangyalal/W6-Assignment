@@ -58,10 +58,7 @@
       <p>
         Ni hao. I am a freshman at Asia University, majoring in Computer Science and Information Technology. I am Bhutanese and I am 20 years of age. I have been learning coding for over 6 years, and have learned various programming languages. 
       </p>
-      <audio controls>
-  <source src="music/bgmusic.mp3" type="audio/mpeg">
-Your browser does not support the audio element.
-</audio>
+      
       <p>
         <strong>Skills:</strong>
         <span class="badge badge-info">Python</span>
@@ -127,7 +124,24 @@ Your browser does not support the audio element.
       </div>
     </section>
 
+    <audio id="bgm" autoplay loop playsinline>
+  <source src="music/bgmusic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const audio = document.getElementById("bgm");
+
+  
+  audio.play().catch(() => {
     
+    audio.muted = true;
+    audio.play();
+
+    setTimeout(() => {
+      audio.muted = false;
+    }, 100);
+  });
+</script>
 
 
     <script src="https://code.jquery.com/jquery-3.1.1.slim.min.js" integrity="sha384-A7FZj7v+d/sdmMqp/nOQwliLvUsJfDHW+k9Omg/a/EheAdgtzNs3hpfag6Ed950n" crossorigin="anonymous"></script>
